@@ -1,5 +1,3 @@
-"""End-to-end test for VisionGuard AI spatial analysis and Roboflow inference."""
-
 from __future__ import annotations
 
 import base64

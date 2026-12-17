@@ -1,10 +1,3 @@
-"""VisionGuard — Smart Obstacle Detection & Assistive Navigation Backend.
-
-Serves the living Nature-Scenery web interface and proxies image frames to the
-Roboflow Serverless RF-DETR Small model over a persistent keep-alive HTTP
-session for reduced round-trip latency.
-"""
-
 from __future__ import annotations
 
 import json
@@ -69,7 +62,6 @@ CLASS_CATEGORIES = {
 def analyze_spatial_context(
     pred: dict, img_width: int, img_height: int
 ) -> dict:
-    """Enrich a Roboflow prediction with zone, proximity, and risk level."""
     x_center = float(pred.get("x", 0))
     box_w = float(pred.get("width", 0))
     box_h = float(pred.get("height", 0))
@@ -111,7 +103,6 @@ def analyze_spatial_context(
 
 
 def build_voice_alert(enriched: list[dict]) -> str:
-    """Generate a natural, concise spoken alert prioritizing close hazards."""
     if not enriched:
         return "Path looks clear."
 
@@ -133,7 +124,6 @@ def build_voice_alert(enriched: list[dict]) -> str:
 
 
 def run_roboflow_inference(image_b64: str, confidence: float = 0.40) -> dict:
-    """Send base64-encoded image over keep-alive session and enrich predictions."""
     api_key = os.environ.get("ROBOFLOW_API_KEY", ROBOFLOW_API_KEY).strip()
     if not api_key:
         raise RuntimeError(
@@ -178,8 +168,6 @@ def run_roboflow_inference(image_b64: str, confidence: float = 0.40) -> dict:
 
 
 class VisionGuardHandler(BaseHTTPRequestHandler):
-    """HTTP handler serving static UI, /api/health, and /api/detect."""
-
     def _send_json(self, status: int, payload: dict) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
